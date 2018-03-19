@@ -4,7 +4,7 @@ In a simple case of image matching you can only define the path to the
 needle and it will be performed for you. Example code for matching an
 image */path/to/image\_folder/existing-image* is:
 
-```
+```python
 guibot.add_path('/path/to/image_folder')
 guibot.find('existing-image')
 ```
@@ -59,7 +59,7 @@ settings for that specific image. For example if you want to change the
 similarity required during each matching of this loaded image to 0.5 you
 should do the following:
 
-```
+```python
 # run the next line once to use template default finder
 GlobalConfig.find_backend = "template"
 image = Image('existing-image')
@@ -75,7 +75,7 @@ provided. You can be even more specific and change the match settings
 for a single matching of the `Image` object (using `Region` as a more
 ephemeral object than `Image`) by doing:
 
-```
+```python
 region = Region()
 region.cv_backend.params["find"]["similarity"].value = 0.5
 match = region.find('existing-image')
@@ -87,7 +87,7 @@ or define a region. The way to solve this is to give more generality and
 durability to the performed changes by saving them as a match file. You
 can do so with:
 
-```
+```python
 image = Image('existing-image')
 image.match_settings.params["find"]["similarity"].value = 0.5
 image.use_own_settings = True
@@ -97,7 +97,7 @@ returned_image = image.save('/path/to/image_folder/existing-image.format')
 This will additionally save a match file with the match configuration of
 the image which will then be detected every next time you load the image:
 
-```
+```python
 image = Image('existing-image')
 print image.use_own_settings
 # True
@@ -117,7 +117,7 @@ beyond the hierarchy explained above by using custom match configuration
 for multiple images and more. To create a few *Image* objects with the
 same match settings you can do:
 
-```
+```python
 finder = TemplateFinder()
 finder.params["find"]["similarity"].value = 0.5
 image = Image('existing-image', match_settings=finder)
@@ -130,7 +130,7 @@ categories and parameters within each category depend on the choice of
 computer vision backend. You can check the categories for a given backend
 (i.e. `Finder` subclass) and the subalgorithm types they represent using
 
-```
+```python
 print finder.categories.keys()
 # ['type', 'find', 'template']
 print finder.categories
@@ -139,7 +139,7 @@ print finder.categories
 
 You can then check the available and currently selected subalgorithms by
 
-```
+```python
 for category in finder.categories.keys():
     print finder.algorithms[finder.categories[category]]
     print "->", finder.params[category]["backend"]
@@ -154,13 +154,13 @@ for category in finder.categories.keys():
 To define a set of backend algorithms that you would like to use in
 matching cases do:
 
-```
+```python
 finder.configure_backend(backend="sqdiff_normed", category="template")
 ```
 
 or simply
 
-```
+```python
 finder.configure_backend(backend="sqdiff_normed")
 ```
 
@@ -173,7 +173,7 @@ base type are also parameters in a base category and are therefore more
 general. In our example, the *similarity* parameter is more general, not
 template spacific, and can be accessed from the base category *find* as
 
-```
+```python
 print finder.params["find"]["similarity"].value
 # 0.5
 ```
@@ -181,7 +181,7 @@ print finder.params["find"]["similarity"].value
 An example of a less general parameter is *ScaleFactor* of a feature
 finder. To access the *ScaleFactor* parameter of the ORB feature detector:
 
-```
+```python
 finder = FeatureFinder()
 # optional if ORB is not the default feature detector
 # finder.configure_backend(backend="ORB", category="fdetect")
@@ -194,7 +194,7 @@ Lastly, each parameter is a bit more complex than just a value. The
 relevant attributes of a parameter are visible in any match file (which
 of course is completely readable config file):
 
-```
+```python
 print finder.params["fdetect"]["ScaleFactor"]
 <value='1.20000004768' min='1.01' max='2.0' delta='1.0' tolerance='0.1' fixed='True'>
 ```
@@ -202,7 +202,7 @@ print finder.params["fdetect"]["ScaleFactor"]
 From *min* and *max* we construct *range* tuple for the parameter object
 which looks like
 
-```
+```python
 finder.params["fdetect"]["ScaleFactor"].range = (min, max)
 ```
 

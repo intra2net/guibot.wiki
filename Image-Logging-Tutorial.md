@@ -10,7 +10,7 @@ need is a quick look at them to understand the image logging.
 
 After using the image logging configuration
 
-```
+```python
 GlobalConfig.image_logging_level = logging.INFO
 GlobalConfig.image_logging_destination = “/tmp/imglogs”
 ```
