@@ -30,7 +30,7 @@ To install all backend dependencies run the following within the guibot folder
 pip install -r packaging/pip_requirements.txt
 ```
 
-Currently only Python 2.7 is supported.
+Only Python 3 is supported and Python 2 support was deprecated in 2018.
 
 > NOTE: The PyPI OpenCV version with contribution modules does not support text
 > matching so you will need an official RPM/Debian package for it.
