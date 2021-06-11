@@ -30,6 +30,15 @@ To install all backend dependencies run the following within the guibot folder
 pip install -r packaging/pip_requirements.txt
 ```
 
+Depending on your choise of OS these requirements might have dependencies that
+are outside of the scope of pip. We provide an example script for RPM-based
+systems that you can also consult for any potential missing dependencies for
+your system of choice:
+
+```
+bash packaging/packager_pip.sh
+```
+
 Only Python 3 is supported and Python 2 support was deprecated in 2018.
 
 > NOTE: The PyPI OpenCV version with contribution modules does not support text
