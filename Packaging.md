@@ -1,19 +1,18 @@
 # Installation
 
-There are three main ways to deploy guibot on your platform: a platform-independent way
-through PyPI as well as platform-specific ways through a RPM or Debian package. As a
-platform specific approach for Windows, you just need to find the required executables
-for the backends dependencies most of which are fully available as well.
+There are four main ways to deploy guibot on your platform: two platform
+independent ways through PyPI or Git as well as two platform-specific ways
+through an RPM or Debian package. The most standard and universal way is to use
+PyPI but the other three ways include additional CV backend data that could be
+used for more advanced forms of matching like e.g. OpenCV and Tesseract data.
+Of course this data can also be downloaded or provided separately.
 
-In order to build an RPM/Debian package, you have to clone the repository
-
-```
-git clone --depth 1 https://github.com/intra2net/guibot
-```
-
-or to download the most recent release tarball. All packaging commands assume you are
-running from within the guibot folder and the same applies to installing additional
-PyPI dependencies.
+All dependencies listed below are optional in general and you only have to
+install the ones you actually need. If for instance you need just guibot with
+OCR you should be fine with a default OpenCV pick and a choice of Tesseract
+dependency for your CV backends (image matching) and a default PyAutoGUI pick
+for your DC backends (display control). Even the current defaults are optional
+if you don't need them and prefer a different set of backends instead.
 
 # PyPI
 
@@ -23,8 +22,9 @@ To install guibot simply tun
 pip install guibot
 ```
 
-This will install only the most important dependencies leaving the optional ones out.
-To install all backend dependencies run the following within the guibot folder
+This will install only the most important dependencies leaving the optional ones
+out. To install all pip provided dependencies run the following within the
+guibot folder
 
 ```
 pip install -r packaging/pip_requirements.txt
@@ -32,8 +32,8 @@ pip install -r packaging/pip_requirements.txt
 
 Depending on your choise of OS these requirements might have dependencies that
 are outside of the scope of pip. We provide an example script for RPM-based
-systems that you can also consult for any potential missing dependencies for
-your system of choice:
+systems that you can also consult with for any potential missing dependencies
+for your system of choice that you might still need depending on your usage:
 
 ```
 bash packaging/packager_pip.sh
@@ -42,11 +42,25 @@ bash packaging/packager_pip.sh
 Only Python 3 is supported and Python 2 support was deprecated in 2018.
 
 > NOTE: The PyPI OpenCV version with contribution modules does not support text
-> matching so you will need an official RPM/Debian package for it.
+> matching via OpenCV so you will need an official RPM/Debian package for it.
+> For regular OCR you should be fine with pytesseract or tesserocr though.
+
+# Git
+
+If you want to use the source and all provided CV data directly
+
+```
+git clone --depth 1 https://github.com/intra2net/guibot
+```
+
+or download the most recent release tarball. All packaging commands you might
+run in case you want to build deployable packages assume you are running from
+within the guibot folder and the same applies to installing additional PyPI
+dependencies.
 
 # RPM package
 
-You can build an RPM package with
+You can build an RPM package after you [clone](#Git) the repository with
 
 ```
 bash packaging/packager_rpm.sh
@@ -57,7 +71,7 @@ into the respective stages.
 
 # Debian package
 
-You can build a Debian package with
+You can build a Debian package after you [clone](#Git) the repository with
 
 ```
 bash packaging/packager_deb.sh
