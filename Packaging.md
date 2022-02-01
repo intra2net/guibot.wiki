@@ -39,6 +39,13 @@ for your system of choice that you might still need depending on your usage:
 bash packaging/packager_pip.sh
 ```
 
+For some additional details on Windows dependencies you can also run or read the
+following batch script
+
+```
+guibot\packaging\packager_win.bat
+```
+
 Only Python 3 is supported and Python 2 support was deprecated in 2018.
 
 > NOTE: The PyPI OpenCV version with contribution modules does not support text
