@@ -67,24 +67,28 @@ dependencies.
 
 # RPM package
 
-You can build an RPM package after you [clone](#Git) the repository with
+You can [download](https://intra2net.github.io/guibot/) the most recent RPM
+package we have provided for you from the project web page or build a new RPM
+package after you [clone](#Git) the repository with
 
 ```
 bash packaging/packager_rpm.sh
 ```
 
-or simply view the contents for RPM requirements for running as well as building split
-into the respective stages.
+or otherwise simply view the contents for RPM requirements for running as well
+as building split into the respective stages.
 
 # Debian package
 
-You can build a Debian package after you [clone](#Git) the repository with
+You can [download](https://intra2net.github.io/guibot/) the most recent Debian
+package we have provided for you from the project web page or build a new Debian
+package after you [clone](#Git) the repository with
 
 ```
 bash packaging/packager_deb.sh
 ```
 
-or use it in the same way as the RPM packager script.
+or otherwise use it in the same way as the RPM packager script.
 
-> NOTE: The Ubuntu OpenCV version is currently old and you need at least 3.0.0
-> to be able to use feature matching.
+> NOTE: The OpenCV version on some Ubuntu releases is currently old and you need
+> at least 3.0.0 to be able to use feature matching.
